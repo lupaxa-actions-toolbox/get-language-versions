@@ -35,6 +35,14 @@ inputs:
     description: 'Read the default branch instead of the latest GitHub release. Ignored for PHP.'
     required: false
     default: 'false'
+  timeout:
+    description: 'Seconds to wait for each version-list request.'
+    required: false
+    default: '10'
+  fallback-versions:
+    description: 'JSON list returned when a version-list request times out. Other request failures still fail the step.'
+    required: false
+    default: ''
 
 outputs:
   latest-versions:
@@ -51,3 +59,5 @@ runs:
     - ${{ inputs.remove-patch-version }}
     - ${{ inputs.use-head }}
     - ${{ inputs.max-versions }}
+    - ${{ inputs.timeout }}
+    - ${{ inputs.fallback-versions }}

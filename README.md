@@ -33,9 +33,13 @@ It reads the version list from the latest release of that language's setup actio
     highest-only: false
     remove-patch-version: false
     use-head: false
+    timeout: "10"
+    fallback-versions: '["3.14", "3.15"]'
 ```
 
 Read the result from `steps.get-versions.outputs.latest-versions`.
+When a request times out and `fallback-versions` is set, that list is the result and the step adds a warning annotation.
+Quote each version. A bare JSON number such as `3.10` is not the text `3.10`.
 
 ## Inputs
 
@@ -49,6 +53,8 @@ Read the result from `steps.get-versions.outputs.latest-versions`.
 | highest-only         | No       | false   | true returns one version. false returns a JSON list.                          |
 | remove-patch-version | No       | false   | true or false. Cannot be combined with include-prereleases.                   |
 | use-head             | No       | false   | true reads the default branch instead of the latest release. Ignored for PHP. |
+| timeout              | No       | 10      | Whole number of seconds for each request. Minimum 1.                          |
+| fallback-versions    | No       |         | JSON list used when a request times out, such as ["3.14", "3.15"].            |
 
 ## Matrix Example
 
